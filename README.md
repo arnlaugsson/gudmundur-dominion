@@ -1,21 +1,40 @@
-# ♛ Dominionklúbburinn Guðmundur
+<div align="center">
 
-**[dominion.arnlaugsson.info](https://dominion.arnlaugsson.info)**
+<img src="docs/screenshot.png" alt="The kingdom suggester: pick a style and expansions, and get a kingdom to play" width="880">
 
-Tölfræði og gagnvirk úrvinnsla fyrir Dominionklúbbinn Guðmund. An interactive statistics dashboard for our [Dominion](https://boardgamegeek.com/boardgame/36218/dominion) board game club.
+# Dominionklúbburinn Guðmundur
 
-![OG Preview](public/og-image.png)
+**Every game our Dominion club has played, turned into statistics.**
 
-## Features
+Tölfræði og gagnvirk úrvinnsla fyrir Dominionklúbbinn Guðmund. A dashboard for our
+[Dominion](https://boardgamegeek.com/boardgame/36218/dominion) board game club: who wins,
+which cards turn up, and what to play next. The app itself is in Icelandic.
 
-- **Dashboard**: club stats, random card of the day, player of the day
-- **Players**: win rates, head-to-head records, score trends
-- **Games**: full history with searchable game details, kingdom cards, results
-- **Cards**: browse all cards with usage stats, filter by expansion and type
-- **Fun Facts**: longest win streaks, highest scores, rivalries, and more
-- **Kingdom Suggester**: generate balanced kingdoms from your owned expansions
+![React](https://img.shields.io/badge/React-18-3fbf86?style=flat-square)
+![Firebase](https://img.shields.io/badge/hosted%20on-Firebase-6e8ff0?style=flat-square)
+![Icelandic](https://img.shields.io/badge/language-Icelandic-9c82e6?style=flat-square)
 
-## Data Pipeline
+### [See the stats →](https://dominion.arnlaugsson.info)
+
+</div>
+
+---
+
+## What's in it
+
+| | Section | What it shows |
+| --- | --- | --- |
+| 📊 | **Yfirlit** (Dashboard) | Club stats, the latest game and a random card |
+| 📖 | **Spilasaga** (Games) | The full history, with kingdoms and results |
+| 🎁 | **Árið** (Year in review) | The club's year as a story, and one for each player |
+| 🏆 | **Leikmenn** (Players) | Win rates, head-to-head records and score trends |
+| ♣ | **Spil** (Cards) | Every card, with how often it has been played |
+| 📦 | **Viðbætur** (Expansions) | Every Dominion expansion on a timeline |
+| 🌟 | **Fróðleikur** (Fun facts) | Win streaks, highest scores and rivalries |
+| 🎖️ | **Afrek** (Achievements) | Achievements the players have earned |
+| 🎲 | **Ríkistillögur** (Kingdom suggester) | A kingdom to play: random, forgotten, favourite or balanced |
+
+## Where the data comes from
 
 Game data lives in a [Google Spreadsheet](https://docs.google.com/spreadsheets/d/14f5TW05_jpnWGf6d3cAO7ChSrHPZl0dIbxyIO3qqe2A) maintained by the club. A GitHub Actions workflow syncs it automatically:
 
@@ -36,7 +55,7 @@ Card scans live in Firebase Storage (`cards/{Name}.jpg`, ~700 KB). Grids use sma
 
 Code changes pushed to `main` also trigger a build and deploy.
 
-## Tech Stack
+## How it's built
 
 - **Frontend**: React 18, Vite 8, Chart.js
 - **Tests**: Vitest + Testing Library (`npm test`), Python unittest for the sync
@@ -50,21 +69,21 @@ The app uses top-level `await` to load its data (ES2022), so it needs Safari/iOS
 
 ## Development
 
-```bash
+```sh
 npm install
 npm run dev
 ```
 
 Run the tests:
 
-```bash
+```sh
 npm test                                                   # frontend
 for f in scripts/test_sync_*.py; do python3 "$f"; done     # sync script
 ```
 
 To sync data locally from the spreadsheet:
 
-```bash
+```sh
 pip install openpyxl
 python3 scripts/sync_spreadsheet.py
 ```
